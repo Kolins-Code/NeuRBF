@@ -33,7 +33,7 @@ from torch.utils.data import Dataset
 import trimesh
 import pysdf
 
-import util_misc
+from NeuRBF import util_misc
 
 
 class IMGDataset(Dataset):

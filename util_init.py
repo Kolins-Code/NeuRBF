@@ -25,8 +25,8 @@ import cupy as cp
 from pykdtree.kdtree import KDTree
 import torch
 
-import util_misc
-import util_clustering
+from NeuRBF import util_misc
+from NeuRBF import util_clustering
 
 
 def kc_init_v3(n_kernel, points, points_weight, cmin, cmax, s_dims, device, points_sampling=1, reg_sampling=2, weight_exp=1, weight_thres=0, n_iter=300, **kwargs):

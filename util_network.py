@@ -27,8 +27,9 @@ import time
 import trimesh
 import kornia
 
-import util_misc
-import util_init
+import NeuRBF
+from NeuRBF import util_misc
+from NeuRBF import util_init
 
 
 class PE(torch.nn.Module):
@@ -455,7 +456,7 @@ def init_kc_i(n_kernel, rbf_type, dataset, kc_init_config, device):
     with torch.no_grad():
         init_type = kc_init_config['type']
         kc_init_fn = None if init_type == 'none' else \
-            partial(eval('util_init.kc_init_' + init_type), **kc_init_config)
+            partial(eval('NeuRBF.util_init.kc_init_' + init_type), **kc_init_config)
 
         kc = None
         out_other = {}
@@ -484,7 +485,7 @@ def init_ks_i(rbf_type, dataset, kw_init_config, kc, out_other, device):
     with torch.no_grad():
         init_type = kw_init_config['type']
         kw_init_fn = None if init_type == 'none' else \
-            partial(eval('util_init.kw_init_' + init_type), **kw_init_config)
+            partial(eval('NeuRBF.util_init.kw_init_' + init_type), **kw_init_config)
 
         ks = None
         if kw_init_fn is not None:
@@ -538,7 +539,7 @@ def init_nerf_kc_i(n_kernel, rbf_type, points, density, features, cmin, cmax, s_
     with torch.no_grad():
         init_type = kc_init_config['type']
         kc_init_fn = None if init_type == 'none' else \
-            partial(eval('util_init.kc_init_' + init_type), **kc_init_config)
+            partial(eval('NeuRBF.util_init.kc_init_' + init_type), **kc_init_config)
 
         kc = None
         out_other = {}
@@ -567,7 +568,7 @@ def init_nerf_ks_i(rbf_type, points, density, features, cmin, cmax, s_dims, kw_i
     with torch.no_grad():
         init_type = kw_init_config['type']
         kw_init_fn = None if init_type == 'none' else \
-            partial(eval('util_init.kw_init_' + init_type), **kw_init_config)
+            partial(eval('NeuRBF.util_init.kw_init_' + init_type), **kw_init_config)
 
         ks = None
         if kw_init_fn is not None:

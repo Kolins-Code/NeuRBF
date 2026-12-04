@@ -29,11 +29,10 @@ import torch.nn as nn
 import torch.nn.functional as F
 from pykdtree.kdtree import KDTree
 
-from thirdparty.torch_ngp.encoding import get_encoder
-import util_misc
-import util_clustering
-import util_network
-
+from NeuRBF.thirdparty.torch_ngp.encoding import get_encoder
+from NeuRBF import util_misc
+from NeuRBF import util_clustering
+from NeuRBF import util_network
 
 act_dict = {'none': 0, 'relu': 1, 'sine': 2, 'gauss': 3}
 
